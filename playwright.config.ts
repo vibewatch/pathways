@@ -17,7 +17,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 15_000 },
   use: {
-    baseURL: process.env.TEST_BASE_URL || localUrl,
+    baseURL: process.env.TEST_BASE_URL ? `${process.env.TEST_BASE_URL.replace(/\/$/, "")}/` : localUrl,
     browserName: "chromium",
     viewport: { width: 1280, height: 800 },
     reducedMotion: "reduce",

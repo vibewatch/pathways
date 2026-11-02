@@ -45,7 +45,7 @@ test("gallery renders real WebGL, navigates, opens tiles, and restores focus", a
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("heading", { name: "Pathways", exact: true })).toBeVisible();
   await expect(page.locator(".loading")).toHaveCount(0);
   await expect(page.locator(".fallback-collection")).toHaveCount(0);
@@ -79,7 +79,7 @@ test("gallery renders real WebGL, navigates, opens tiles, and restores focus", a
 });
 
 test("credits search, deep links, and keyboard modal controls work", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".loading")).toHaveCount(0);
   await page.getByRole("button", { name: "Credits", exact: true }).click();
   await page.getByRole("searchbox").fill("Van Gogh");
@@ -104,7 +104,7 @@ test("credits search, deep links, and keyboard modal controls work", async ({ pa
 
 test("all six game rounds work and scores survive reload", async ({ page }) => {
   test.slow();
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".loading")).toHaveCount(0);
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await page.getByRole("button", { name: "Begin", exact: true }).click();
@@ -151,7 +151,7 @@ test("all six game rounds work and scores survive reload", async ({ page }) => {
 });
 
 test("dragging looks without selecting and double-clicking approaches a tile", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".loading")).toHaveCount(0);
   const scene = page.locator("canvas.scene");
   const bounds = (await scene.boundingBox())!;
@@ -177,7 +177,7 @@ test("WebGL failure preserves a fully usable collection", async ({ page }) => {
       return original.apply(this, args);
     } as typeof original;
   });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".fallback-collection")).toBeVisible();
   await expect(page.locator(".fallback-grid button")).toHaveCount(821);
   await page.locator(".fallback-grid button").first().click();
