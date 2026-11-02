@@ -50,6 +50,11 @@ test("gallery renders real WebGL, navigates, opens tiles, and restores focus", a
   await expect(page.locator(".loading")).toHaveCount(0);
   await expect(page.locator(".fallback-collection")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Resume motion" })).toBeVisible();
+  if (testInfo.project.name === "mobile") {
+    const play = (await page.getByRole("button", { name: "Play", exact: true }).boundingBox())!;
+    const random = (await page.getByRole("button", { name: /^Random/ }).boundingBox())!;
+    expect(Math.abs(play.height - random.height)).toBeLessThan(2);
+  }
   await expect.poll(async () => {
     const stats = await sharp(await page.locator("canvas.scene").screenshot()).stats();
     return stats.channels[0].stdev;
