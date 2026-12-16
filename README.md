@@ -4,8 +4,8 @@ An independent, readable TypeScript interpretation of the immersive gallery at
 [pathways.pplx.app](https://pathways.pplx.app/), built with Next.js, React, and Three.js.
 Not affiliated with the original project.
 
-[Live gallery](https://huangyingting.github.io/pathways/) ·
-[Source repository](https://github.com/huangyingting/pathways)
+[Live gallery](https://pathways.genisisiq.com/) ·
+[Source repository](https://github.com/vibewatch/pathways)
 
 ## What is included
 
@@ -74,10 +74,11 @@ failures, verifies WebP signatures, and resumes existing downloads.
 
 ## Publishing
 
-The GitHub Actions workflow builds a static export with the repository's base path
-and publishes it through the GitHub Pages deployment API on pushes to `main`.
+The GitHub Actions workflow builds a static export and publishes it through the
+GitHub Pages deployment API on pushes to `main`.
 Enable GitHub Pages with **GitHub Actions** as the source in repository settings.
-For a project-path build locally:
+The deployed site uses the custom domain in `public/CNAME`. An optional base path
+can still be supplied for a project-path build:
 
 ```sh
 NEXT_PUBLIC_BASE_PATH=/pathways npm run build

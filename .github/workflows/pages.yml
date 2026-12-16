@@ -30,8 +30,6 @@ jobs:
       - run: npm run typecheck && npm run lint
       - uses: actions/configure-pages@v5
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
